@@ -20,6 +20,30 @@
 
 </div>
 
+## Fast setup
+
+This fork is maintained as the Omni World computer-use agents repo.
+
+For humans:
+
+```bash
+git clone https://github.com/Omni-World-LLC/computer-use-agents.git cua
+cd cua
+open docs/INSTALLATION.md
+```
+
+For agents, use the repo setup contract:
+
+```text
+Read AGENTS.md, then follow docs/AGENT_SETUP.md and set this repo up.
+```
+
+The setup docs install Cua Driver, expose global `cua-driver` and `cua` commands, configure fast defaults, and verify the install with a real Calculator, window state, and screenshot smoke test.
+
+- [Human installation guide](docs/INSTALLATION.md)
+- [Agent setup runbook](docs/AGENT_SETUP.md)
+- [Agent operating contract](AGENTS.md)
+
 ## Choose Your Path
 
 <div align="center">
@@ -61,7 +85,7 @@ Drive any native macOS app **in the background** — agents click, type, and ver
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/trycua/cua/main/libs/cua-driver/scripts/install.sh)"
 ```
 
-Full tool reference, architecture notes, and the Claude Code skill ship with the package: [`libs/cua-driver/README.md`](libs/cua-driver/README.md).
+Full tool reference, architecture notes, and the Claude Code skill ship with the package: [`libs/cua-driver/README.md`](libs/cua-driver/README.md). For the Omni CLI-first install path, use [`docs/INSTALLATION.md`](docs/INSTALLATION.md) or tell an agent to follow [`AGENTS.md`](AGENTS.md).
 
 ---
 
