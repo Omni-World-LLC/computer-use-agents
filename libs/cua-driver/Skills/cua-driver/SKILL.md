@@ -1,6 +1,6 @@
 ---
 name: cua-driver
-description: Drive a native macOS app via the cua-driver CLI (default) or MCP server — snapshot its AX tree, click/type/scroll by element_index, verify via re-snapshot. Use when the user asks you to operate, drive, automate, or perform a GUI task in a real macOS application on the host (e.g. "open a file in TextEdit", "navigate to /Applications in Finder", "click the Save button in Numbers").
+description: Drive a native macOS app via the cua-driver CLI only — snapshot its AX tree, click/type/scroll by element_index, verify via re-snapshot. MCP is deprecated for Kamell unless explicitly requested. Use when the user asks you to operate, drive, automate, or perform a GUI task in a real macOS application on the host (e.g. "open a file in TextEdit", "navigate to /Applications in Finder", "click the Save button in Numbers").
 ---
 
 # cua-driver
@@ -131,14 +131,14 @@ is safe even for apps that normally foreground on media-load
 ## Defaults — use the CLI first
 
 **Default transport is the `cua-driver` CLI** — shell out to
-`cua-driver call <tool-name> '<JSON-args>'`. MCP tools are optional
-compatibility only. CLI wins because it picks up rebuilds instantly,
+`cua-driver call <tool-name> '<JSON-args>'`. MCP is deprecated for Kamell's Hermes workflow; do not configure or use it unless he explicitly asks.
+CLI wins because it picks up rebuilds instantly,
 failures are easier to diagnose, and there is no per-tool schema-load
 overhead.
 
 Every reference to `click(...)`, `get_window_state(...)` etc. in this
 skill means `cua-driver call click '{...}'` or `cua-driver call
-get_window_state '{...}'` — translate to MCP form only when MCP is
+get_window_state '{...}'`. Do not translate to MCP form unless MCP is
 explicitly requested.
 
 For agent loops, optionally install `libs/cua-driver/scripts/agent-cli-helper.sh`

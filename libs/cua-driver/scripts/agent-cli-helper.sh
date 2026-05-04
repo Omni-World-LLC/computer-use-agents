@@ -89,10 +89,19 @@ case "${1:-}" in
     wid="${2:?usage: cua-driver-agent screenshot <window_id> [out.png]}"
     out="${3:-$SHOT_DIR/cua-window-${wid}-$(date +%s).png}"
     ensure_dir "$out"
-    if timeout 20 "$CUA_DRIVER_BIN" call screenshot "{\"window_id\":${wid},\"format\":\"png\"}" --screenshot-out-file "$out" >/tmp/cua-driver-agent-screenshot.log 2>&1 && test -s "$out"; then
+    if command -v timeout >/dev/null 2>&1; then
+      native_ok() { timeout 20 "$CUA_DRIVER_BIN" call screenshot "{\"window_id\":${wid},\"format\":\"png\"}" --screenshot-out-file "$out"; }
+    elif command -v gtimeout >/dev/null 2>&1; then
+      native_ok() { gtimeout 20 "$CUA_DRIVER_BIN" call screenshot "{\"window_id\":${wid},\"format\":\"png\"}" --screenshot-out-file "$out"; }
+    else
+      native_ok() { "$CUA_DRIVER_BIN" call screenshot "{\"window_id\":${wid},\"format\":\"png\"}" --screenshot-out-file "$out"; }
+    fi
+    if native_ok >/tmp/cua-driver-agent-screenshot.log 2>&1 && test -s "$out"; then
       printf '%s\n' "$out"
     else
-      /usr/sbin/screencapture -x -l "$wid" "$out"
+      if ! /usr/sbin/screencapture -x -l "$wid" "$out" || ! test -s "$out"; then
+        /usr/sbin/screencapture -x "$out"
+      fi
       test -s "$out"
       printf '%s\n' "$out"
     fi
