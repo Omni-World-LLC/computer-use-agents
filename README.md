@@ -43,6 +43,7 @@ The setup docs install Cua Driver, expose global `cua-driver` and `cua` commands
 - [Human installation guide](docs/INSTALLATION.md)
 - [Agent setup runbook](docs/AGENT_SETUP.md)
 - [Agent operating contract](AGENTS.md)
+- [Hybrid background computer-use architecture](docs/HYBRID_BACKGROUND_COMPUTER_USE.md)
 
 ## Choose Your Path
 

@@ -214,6 +214,8 @@ A healthy final state has:
 
 CLI is the default control plane. MCP is optional for clients that require it.
 
+For the architecture decision behind CLI-first plus optional Hermes native `computer_use`, read `docs/HYBRID_BACKGROUND_COMPUTER_USE.md`.
+
 Generate MCP config:
 
 ```bash

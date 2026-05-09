@@ -148,8 +148,10 @@ If the screenshot file exists and is not empty, the install is ready for agentic
 cua fast
 cua apps
 cua windows <pid>
-cua state <pid> <window_id>
+cua capture <pid> <window_id> ax
 ```
+
+For deeper architecture notes on Hermes native `computer_use`, the CLI helper, MCP, and parallel background agents, see [Hybrid background computer use](HYBRID_BACKGROUND_COMPUTER_USE.md).
 
 ### Visible cursor demo
 

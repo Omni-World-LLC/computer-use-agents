@@ -25,6 +25,12 @@ docs/AGENT_SETUP.md
 
 That file is written so an agent can execute the whole setup without needing prior context.
 
+For architecture decisions around Hermes native `computer_use`, CLI-first CUA, MCP, and parallel agents, read:
+
+```text
+docs/HYBRID_BACKGROUND_COMPUTER_USE.md
+```
+
 ## Human entrypoint
 
 For a human friendly guide, use:
@@ -67,6 +73,7 @@ git log --oneline --left-right --cherry-pick main...cua/main | head -40
 cua status
 cua fast
 cua calc
+cua capture <pid> <window_id> ax
 
 # Direct low level call
 cua-driver call get_screen_size '{}'
